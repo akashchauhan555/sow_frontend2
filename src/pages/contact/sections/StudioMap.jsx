@@ -1,0 +1,3 @@
+import {useContent} from "../../../cms/ContentProvider.jsx";
+import React from "react";
+export default function StudioMap(){const {settings}=useContent();const query=encodeURIComponent("Story of Walls "+settings.address);return <section className="wrap pb-16"><h2>Visit our studio</h2><iframe title="Story of Walls studio map" className="w-full h-96 border-0" loading="lazy" src={"https://maps.google.com/maps?q="+query+"&output=embed"}/><a className="inline-block mt-4 underline" href={"https://www.google.com/maps/search/?api=1&query="+query} target="_blank" rel="noreferrer">Open in Google Maps ↗</a></section>;}

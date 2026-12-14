@@ -1,0 +1,2 @@
+import React,{useState} from 'react';import MediaLibrary from './MediaLibrary.jsx';
+export default function ImageField({label,value,onChange}){const [open,setOpen]=useState(false);return <div className="cms-field"><label>{label}<input value={value} onChange={e=>onChange(e.target.value)}/></label>{value&&<img className="media-preview" src={value} alt="Selected image preview"/>}<button type="button" onClick={()=>setOpen(!open)}>{open?'Close library':'Choose / upload image'}</button>{open&&<MediaLibrary onSelect={item=>{onChange(item.url);setOpen(false)}}/>}</div>}

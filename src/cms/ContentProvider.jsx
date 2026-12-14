@@ -1,0 +1,6 @@
+import React,{createContext,useContext,useEffect,useState} from 'react';
+import {defaults} from '../data/cmsDefaults.js';import {apiFetch} from '../services/api.js';
+const Context=createContext(defaults);
+export function ContentProvider({children}){const [content,setContent]=useState(defaults);useEffect(()=>{let active=true;apiFetch('/api/cms').then(r=>{if(!r.ok)throw Error('CMS unavailable');return r.json()}).then(d=>{if(active)setContent({...defaults,...d.content})}).catch(()=>{});return()=>{active=false}},[]);return <Context.Provider value={content}>{children}</Context.Provider>}
+export const useContent=()=>useContext(Context);
+export function useCatalog(){const c=useContent();return {...c,projects:c.projects.map(p=>[p.name,p.category]),projectDescriptions:Object.fromEntries(c.projects.map(p=>[p.name,p.description])),blogs:c.blogs.map(p=>p.title),blogDescriptions:c.blogs.map(p=>p.description),blogLinks:c.blogs.map(p=>p.url),divisions:{construction:c.construction,interior:c.interior},photos:{...c.images,...Object.fromEntries(c.projects.map(p=>[p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,''),p.image])),...Object.fromEntries(c.blogs.map((p,i)=>['blog-'+i,p.image]))}}}

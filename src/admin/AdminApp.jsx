@@ -1,0 +1,5 @@
+import CrmPage from './crm/CrmPage.jsx';
+import MediaLibrary from './media/MediaLibrary.jsx';
+import CmsPage from './cms/CmsPage.jsx';
+import React from 'react';import {Routes,Route,Navigate} from 'react-router-dom';import {AuthProvider} from './auth/AuthContext.jsx';import ProtectedRoute from './auth/ProtectedRoute.jsx';import AdminLayout from './layout/AdminLayout.jsx';import Login from './pages/Login.jsx';import Dashboard from './pages/Dashboard.jsx';import Records from './pages/Records.jsx';import Account from './pages/Account.jsx';import './admin.css';
+export default function AdminApp(){return <AuthProvider><Routes><Route path="login" element={<Login/>}/><Route element={<ProtectedRoute/>}><Route element={<AdminLayout/>}><Route index element={<Dashboard/>}/><Route path="enquiries" element={<CrmPage/>}/><Route path="subscribers" element={<Records type="subscribers"/>}/><Route path="cms/:key" element={<CmsPage/>}/><Route path="media" element={<MediaLibrary/>}/><Route path="account" element={<Account/>}/></Route></Route><Route path="*" element={<Navigate to="/admin" replace/>}/></Routes></AuthProvider>}

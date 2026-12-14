@@ -1,0 +1,2 @@
+import React from 'react';import {Navigate,Outlet} from 'react-router-dom';import {useAuth} from './AuthContext.jsx';
+export default function ProtectedRoute(){const {admin,loading,error,clear}=useAuth();if(loading)return <p className="p-8">Checking session…</p>;if(error&&!admin)return <div className="p-8">{error} <button onClick={()=>{clear();window.location.reload()}}>Sign in again</button></div>;return admin?<Outlet/>:<Navigate to="/admin/login" replace/>;}
