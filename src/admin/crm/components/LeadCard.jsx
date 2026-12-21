@@ -1,0 +1,5 @@
+import React from 'react';
+import {pretty} from '../constants.js';
+export default function LeadCard({lead,onOpen,busy}){
+ return <article className="crm-lead-card"><div className="crm-lead-head"><small className="crm-ref">{lead.leadId}</small><span className={'crm-pill crm-priority-'+lead.priority}>{pretty(lead.priority)}</span></div><h3>{lead.name}</h3><p>{lead.phone}{lead.email?' · '+lead.email:''}</p><div className="crm-lead-meta"><span className="crm-pill">{pretty(lead.status)}</span><span>{pretty(lead.category)} · {pretty(lead.source)}</span></div>{lead.packageSnapshot&&<p><strong>{lead.packageSnapshot.name}</strong> · {lead.packageSnapshot.location}</p>}{lead.project?.location&&<p>{lead.project.location}</p>}<p><small>Owner: {lead.assignedTo?.name||'Unassigned'}{lead.assignedTo?.active===false?' (inactive)':''}</small></p><div className="crm-lead-foot"><small>Follow-up: {lead.followUp||'Not set'}</small><button className="crm-outline" disabled={busy} onClick={()=>onOpen(lead._id)}>Manage →</button></div></article>
+}

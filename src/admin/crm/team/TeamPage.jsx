@@ -1,0 +1,16 @@
+import React,{useEffect,useRef,useState} from 'react';
+import {useAuth} from '../../auth/AuthContext.jsx';
+import {pretty} from '../constants.js';
+import '../crm.css';
+const empty={name:'',email:'',password:''};
+export default function TeamPage(){
+ const {admin,request}=useAuth();const [rows,R]=useState(null),[form,F]=useState(empty),[reset,S]=useState(''),[password,P]=useState(''),[error,E]=useState(''),[message,M]=useState(''),[busy,B]=useState(false),[rev,V]=useState(0);const lock=useRef(false);
+ useEffect(()=>{if(admin.role!=='superadmin')return;let live=true;request('crm/team').then(x=>live&&R(x)).catch(e=>live&&E(e.message));return()=>{live=false}},[rev,admin.role]);
+ if(admin.role!=='superadmin')return <p>Permission denied.</p>;
+ async function run(fn,msg){if(lock.current)return;lock.current=true;B(true);E('');M('');try{await fn();V(x=>x+1);M(msg)}catch(e){E(e.message)}finally{lock.current=false;B(false)}}
+ function create(e){e.preventDefault();run(async()=>{await request('crm/team',{method:'POST',body:form});F(empty)},'Sales account created. Share the temporary password securely.')}
+ function change(id,body,msg){run(async()=>{await request('crm/team/'+id,{method:'PATCH',body});S('');P('')},msg)}
+ return <div className="crm-workspace"><h1>Sales team</h1><p>Sales staff can view and manage their own assigned leads. Only superadmins can assign leads or manage accounts.</p>{error&&<p role="alert">{error}</p>}{message&&<p role="status">{message}</p>}
+ <section className="adm-card crm-editor"><h2>Create sales account</h2><form onSubmit={create}><div className="crm-grid">{[['name','Full name','text'],['email','Email','email'],['password','Temporary password','password']].map(([k,label,type])=><label key={k}>{label}<input name={k} type={type} value={form[k]} required minLength={k==='password'?12:undefined} maxLength={k==='email'?254:k==='password'?128:120} autoComplete={k==='password'?'new-password':'off'} onChange={e=>F(f=>({...f,[k]:e.target.value}))}/></label>)}</div><button className="adm-primary" disabled={busy}>Create sales user</button></form></section>
+ <section className="adm-card"><h2>CRM users</h2>{!rows?<p>Loading team…</p>:rows.map(x=><article className="adm-record" key={x._id}><strong>{x.name}</strong><p>{x.email} · {pretty(x.role)} · {x.active?'Active':'Inactive'}</p>{x.role==='sales'&&<><div className="crm-contact-actions"><button className="crm-outline" disabled={busy} onClick={()=>{if(window.confirm(x.active?'Deactivate this account and revoke its sessions?':'Reactivate this sales account?'))change(x._id,{active:!x.active},'Account updated.')}}>{x.active?'Deactivate':'Activate'}</button><button className="crm-outline" disabled={busy} onClick={()=>{S(reset===x._id?'':x._id);P('')}}>Reset password</button></div>{reset===x._id&&<form className="crm-grid" onSubmit={e=>{e.preventDefault();change(x._id,{password},'Password reset; existing sessions revoked.')}}><label>New temporary password<input type="password" autoComplete="new-password" minLength={12} maxLength={128} required value={password} onChange={e=>P(e.target.value)}/></label><button className="adm-primary" disabled={busy}>Reset password</button></form>}</>}</article>)}</section></div>
+}
