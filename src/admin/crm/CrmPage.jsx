@@ -1,4 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
+import {useLocation,useNavigate} from 'react-router-dom';
 import {useAuth} from '../auth/AuthContext.jsx';
 import LeadEditor from './LeadEditor.jsx';
 import ManualLead from './components/ManualLead.jsx';
@@ -8,6 +9,7 @@ import {statuses,categories,priorities,manualSources,pretty} from './constants.j
 import './crm.css';
 const defaultFilters={q:'',status:'',category:'',priority:'',source:'',assignedTo:'',due:false};
 export default function CrmPage(){
+ const location=useLocation(),navigate=useNavigate(),query=new URLSearchParams(location.search),requestedLead=query.get('lead'),requestedTab=query.get('tab');
  const {admin,request}=useAuth(),allowed=['superadmin','sales'].includes(admin.role),superadmin=admin.role==='superadmin';
  const [filters,F]=useState(defaultFilters),[page,P]=useState(1),[view,V]=useState('list'),[data,A]=useState(null),[stats,T]=useState(null),[team,U]=useState([]),[lead,L]=useState(null),[manual,M]=useState(false),[error,E]=useState(''),[busy,B]=useState(false),[revision,R]=useState(0);
  const activeAction=useRef(false);
@@ -19,6 +21,11 @@ export default function CrmPage(){
   return()=>{live=false;clearTimeout(timer)}
  },[params,revision,view,allowed]);
  useEffect(()=>{if(!allowed)return;let live=true;request('crm/stats').then(x=>live&&T(x)).catch(e=>live&&E(e.message));if(superadmin)request('crm/team').then(x=>live&&U(x)).catch(e=>live&&E(e.message));return()=>{live=false}},[revision,allowed,superadmin]);
+ useEffect(()=>{if(!allowed||!requestedLead)return;let live=true;
+  if(!/^[a-f0-9]{24}$/i.test(requestedLead)){E('Invalid lead link.');return;}
+  B(true);E('');request('crm/'+requestedLead).then(x=>{if(live){L(x);M(false);}}).catch(e=>live&&E(e.message)).finally(()=>{if(live)B(false);});
+  return()=>{live=false;};
+ },[requestedLead,allowed]);
  if(!allowed)return <p>Permission denied.</p>;
  async function action(fn){if(activeAction.current)return;activeAction.current=true;B(true);E('');try{await fn()}catch(e){E(e.message)}finally{activeAction.current=false;B(false)}}
  function open(id){return action(async()=>{L(await request('crm/'+id));M(false)})}
@@ -27,10 +34,10 @@ export default function CrmPage(){
  function log(body){return action(async()=>{L(await request('crm/'+lead._id+'/communications',{method:'POST',body}));R(x=>x+1)})}
  function create(body){return action(async()=>{L(await request('crm',{method:'POST',body}));M(false);R(x=>x+1)})}
  function exportCsv(){return action(async()=>{const x=await request('crm/export?'+params);const url=URL.createObjectURL(new Blob(['\ufeff',x.csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='story-of-walls-leads.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)})}
- function close(){L(null);M(false);E('');R(x=>x+1)}
+ function close(){L(null);M(false);E('');R(x=>x+1);if(requestedLead)navigate('/admin/enquiries',{replace:true})}
  return <div className="crm-workspace"><header className="crm-page-header"><div><h1>Lead management</h1><p>Enquiries, assignments and customer follow-ups.</p></div>{!lead&&!manual&&<button className="adm-primary" disabled={busy} onClick={()=>{M(true);E('')}}>+ New lead</button>}</header>
  {error&&<div className="crm-error" role="alert">{error}<button onClick={()=>{E('');if(!lead)R(x=>x+1)}}>Dismiss</button></div>}
- {lead?<LeadEditor key={lead._id} lead={lead} team={team} canAssign={superadmin} busy={busy} onSave={save} onAssign={assign} onLog={log} onOpen={open} onReload={()=>open(lead._id)} onClose={close}/>:manual?<ManualLead busy={busy} onSave={create} onCancel={close}/>:<>
+ {lead?<LeadEditor key={lead._id} lead={lead} initialTab={requestedLead===lead._id?requestedTab:undefined} team={team} canAssign={superadmin} busy={busy} onSave={save} onAssign={assign} onLog={log} onOpen={open} onReload={()=>open(lead._id)} onClose={close}/>:manual?<ManualLead busy={busy} onSave={create} onCancel={close}/>:<>
  {stats&&<div className="adm-stats crm-stats">{[['total','Total leads'],['active','Active'],['due','Follow-ups due'],['converted','Converted'],...(superadmin?[['unassigned','Unassigned']]:[])].map(([k,label])=><div className="adm-card crm-stat" key={k}><p>{label}</p><strong>{stats[k]}</strong></div>)}</div>}
  <section className="adm-card crm-filter"><div className="crm-grid">
  <label>Search<input value={filters.q} onChange={e=>filter('q',e.target.value)} placeholder="Name, phone, lead ID, package"/></label>

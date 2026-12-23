@@ -1,24 +1,37 @@
-# Story of Walls — Phase 1
+# Story of Walls — Complete Frontend (Phases 1–12)
 
-Node 20+ recommended. Run `npm install`, copy `.env.example` to `.env`, then `npm run dev`.
-Frontend: localhost:5173. Backend: localhost:5000; MongoDB must be running.
-Frontend Render static site: build `npm install && npm run build`, publish `dist`, rewrite `/*` to `/index.html`. Set `VITE_API_URL` to backend origin (no /api suffix). Backend Render web service: build `npm install`, start `npm start`, set MONGODB_URI and FRONTEND_URL to deployed frontend origin. Redeploy frontend after changing environment.
+This is the consolidated React + Vite + Tailwind source with all development phases through Phase 12, the public site, assets, admin workspace, CRM, construction packages and private client project dashboard. It includes a production build in dist/ for local/same-origin preview. Its current build uses relative /api calls and a localhost canonical origin. **Rebuild after filling your production environment.**
 
-Phase 1: modular architecture, preserved V5 visuals, shared API client, CORS allowlist, validation tests. Run backend `npm test`; frontend `npm run build`. Manually check all routes, 320/375/768/1024/1440px, menu, enquiry and duplicate newsletter with MongoDB, image fallback and refresh routes. Browser/build/database checks are pending until dependencies and MongoDB are available. Stock images remain illustrative external references.
+## Quick start (Windows PowerShell)
+Install Node.js (release tested with 24.24.0; use a supported Node 24 release), then:
+```powershell
+npm ci
+Copy-Item .env.example .env
+npm run dev
+```
+Start the separate backend first (port 5000). Open http://localhost:5173. Local .env:
+```dotenv
+VITE_API_URL=
+VITE_SITE_URL=http://localhost:5173
+```
+The dev proxy forwards /api to 127.0.0.1:5000. If backend is remote or uses a different port, set VITE_API_URL to its complete origin without /api and allow the frontend origin in backend FRONTEND_URL. No admin/database/email/Cloudinary secrets should be present in frontend environment.
 
-Next: admin authentication, CMS CRUD, media library, lead management, SEO and deployment hardening.
+- Public site: http://localhost:5173/
+- Admin login: http://localhost:5173/admin/login (seed first account in backend).
+- Private client dashboard: http://localhost:5173/client-project (access link from execution workspace).
+- Local production build: npm run build, then npm run preview (http://localhost:4173).
 
-## Phase 2 — Admin workspace
-Open `/admin/login` after seeding the backend account. `/admin` is protected. Dashboard shows live counts; enquiries and subscribers are read-only previews for superadmins. Editors have account access and a dashboard placeholder. Password change revokes all sessions. CMS navigation is intentionally disabled until Phase 3+. For Render retain the SPA rewrite `/*` to `/index.html` and set VITE_API_URL to the backend origin. Use HTTPS. No admin credentials belong in frontend environment variables.
+## Render static deployment
+1. Push this frontend folder's contents to its repository. Do not commit .env, node_modules, or dist.
+2. Set VITE_API_URL to HTTPS backend origin (e.g. https://sow-backend2.onrender.com), VITE_SITE_URL to HTTPS frontend/public origin (e.g. https://sow-frontend2.onrender.com or custom domain).
+3. Build command: npm ci && npm run build. Publish directory: dist.
+4. Add SPA rewrite: source /*, destination /index.html, action Rewrite.
+5. Redeploy after environment changes; Vite variables are embedded at build time.
+6. Configure backend FRONTEND_URL to include the exact public frontend origin. Site URL should match the actual public domain, not the API host.
 
-## Phase 3 CMS
-Use the existing admin account at /admin/login. Open Content Management in the sidebar, edit fields, save draft, or publish as superadmin. Editors can save/discard drafts but cannot publish. Reload public pages to see published content. Defaults remain available when the API is unreachable. Lists support add/remove/reorder; service IDs and project names determine URLs, so changing them can break old links. Project/blog image fields take precedence over shared Images settings. Use HTTPS URLs or existing local image paths. Blog cards still link to external articles; no rich-text article editor yet. Image uploads, version history, concurrent-edit protection, SEO fields and remaining fixed UI copy are future work. Save before navigating between admin sections. No new environment variables or database seed needed for CMS. Deploy backend first, then frontend. Existing Phase 2 admin seed is only needed for a fresh database.
-
-## Phase 4
-Open /admin/media after login. Drop or select JPEG/PNG/WebP images (10 MiB each). Edit metadata, search and copy URLs. CMS image fields now have a picker; select or upload and then Save draft or Publish. Projects have optional galleries (up to 30 images each), with alt text and reorder. Old project records need no migration. Media files are not physically deleted by removing them from a gallery. Main image alt text follows existing public components; library metadata does not automatically update published alt text. No new frontend environment variables.
-
-## Phase 5
-Open /admin/enquiries as superadmin. Search, filter, manage status, category, follow-up dates and append internal notes. Export filtered leads as CSV (maximum 5,000). Follow-ups due are shown in CRM statistics. Existing subscribers remain read-only.
-
-## Phase 6
-Set VITE_SITE_URL (frontend) and SITE_URL (backend) to the real public origin, without a path. Admin > Seo edits page metadata using existing draft/publish workflow. Service/project detail metadata derives from CMS records. SPA metadata is client-rendered; social crawlers may not execute JavaScript. For full crawler coverage use SSR/prerendering in a future deployment. Frontend build generates robots.txt and sitemap.xml using published CMS when available, otherwise bundled catalog. Rebuild frontend after catalog changes, or configure a reverse proxy for the backend dynamic sitemap. Backend /sitemap.xml and /robots.txt are dynamic. Health returns 503 when DB disconnected. Request logs omit URLs, bodies and credentials. Existing environment variables remain required. Verify live integrations and browser build before launch.
+## Notes
+- Restore any local edits you made after the previously supplied packages if they are absent in this consolidated source. This release merges the available Phase 6 base, construction patch, and Phases 7–12; mobile diagonal split is included.
+- Existing browser/Windows Application Control policy is not controlled by this ZIP. If Windows blocks native Rollup/esbuild executables, have an authorized administrator approve the verified binaries or use an approved development environment. Do not weaken security policy.
+- Public external placeholder image URLs and social URLs remain configurable via CMS.
+- Individual phase README files explain detailed workflows. Phase 12 supports read-only client access links, not OTP/customer accounts. The site does not automatically deliver these links by email or WhatsApp.
+- Keep existing server data; source packaging does not copy live database/CMS/media data.

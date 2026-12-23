@@ -1,0 +1,10 @@
+import React,{useState} from 'react';
+import {pretty,showDate} from './scheduleUtils.js';
+const labels={customer_ack:'Customer acknowledgement',new_enquiry_internal:'New enquiry alert',appointment_created:'Customer confirmation',appointment_changed:'Reschedule email',appointment_cancelled:'Cancellation email',staff_reminder:'Staff reminder',customer_reminder:'Customer reminder'};
+export default function DeliveryHistory({state,canRetry,busy,onRetry}){
+ const [limit,setLimit]=useState(20);
+ return <section className="adm-card sow-schedule-card"><div className="sow-schedule-head"><div><h2>Email delivery history</h2><p className="sow-schedule-muted">SMTP accepted means accepted by the mail server, not confirmed inbox delivery or read receipt.</p></div><span className={'sow-schedule-badge '+(state.smtpConfigured&&state.workerEnabled?'is-good':'is-warn')}>{!state.smtpConfigured?'SMTP not configured':!state.workerEnabled?'Worker disabled':'Email queue enabled'}</span></div>
+ {!state.mail.length?<p className="sow-schedule-muted">No email jobs for this lead yet.</p>:<div className="sow-delivery-list">{state.mail.slice(0,limit).map(job=><article className="sow-delivery-row" key={job._id}><div><strong>{labels[job.kind]||pretty(job.kind)}</strong><small>Queued {showDate(job.createdAt)} · Attempts: {job.attempts||0}</small>{job.status==='queued'&&<small>Next attempt: {showDate(job.nextAt)}</small>}{job.finishedAt&&<small>Finished: {showDate(job.finishedAt)}</small>}{job.errorCode&&<small>Result: {pretty(job.errorCode)}</small>}</div><div><span className={'sow-schedule-badge '+(job.status==='sent'?'is-good':job.status==='failed'||job.status==='uncertain'?'is-danger':'is-warn')}>{job.status==='sent'?'SMTP accepted':pretty(job.status)}</span>{canRetry&&job.status==='failed'&&<button className="crm-outline" disabled={busy} onClick={()=>onRetry(job._id)}>Retry</button>}</div></article>)}</div>}
+ {state.mail.length>limit&&<button className="crm-outline" onClick={()=>setLimit(n=>n+20)}>Show more email records</button>}
+ </section>
+}

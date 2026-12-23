@@ -1,6 +1,6 @@
 const base = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
-export async function apiFetch(path, options) {
+export async function apiFetch(path, options, {allowBinary=false}={}) {
   const response = await fetch(base + path, options);
-  if (!(response.headers.get('content-type') || '').includes('application/json')) throw new Error('API unavailable. Please try again later.');
+  if (!allowBinary && !(response.headers.get('content-type') || '').includes('application/json')) throw new Error('API unavailable. Please try again later.');
   return response;
 }
