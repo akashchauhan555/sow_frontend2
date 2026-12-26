@@ -1,3 +1,4 @@
+import {BrandImage} from '../../components/common/Logo.jsx';
 import React,{useEffect,useState,useRef} from 'react';
 import {Link} from 'react-router-dom';
 import ProgressBar from '../../components/execution/ProgressBar.jsx';
@@ -37,7 +38,7 @@ export default function ClientProject(){
   if(!valid(value)){E('Enter a valid access code or private project link.');return;}
   try{sessionStorage.setItem(key,value)}catch{}T(value);I('');E('');R(v=>v+1);
  }
- return <main className="sow-client"><header className="sow-client-header"><Link to="/" className="sow-client-brand"><img src="/logo.webp" alt=""/><span>Story of Walls<small>Project dashboard</small></span></Link>{token&&<button type="button" onClick={()=>close()}>End session</button>}</header>
+ return <main className="sow-client"><header className="sow-client-header"><Link to="/" className="sow-client-brand" aria-label="Story of Walls home"><BrandImage/><small>Project dashboard</small></Link>{token&&<button type="button" onClick={()=>close()}>End session</button>}</header>
  <div className="sow-client-content">
  {!token?<section className="sow-client-login"><span className="sow-client-kicker">Your private project space</span><h1>Follow your space taking shape.</h1><p>Use the secure access link or code shared by your Story of Walls project team. View progress and published site updates.</p><form onSubmit={open}><label>Private access link or code<input autoComplete="off" spellCheck={false} type="password" required value={input} onChange={e=>I(e.target.value)} placeholder="Paste your access link or code"/></label><button type="submit" className="sow-client-primary">Open project</button></form>{error&&<p className="sow-client-error" role="alert">{error}</p>}</section>:<>
  {loading&&<section className="sow-client-panel" role="status">Loading your project…</section>}{error&&<section className="sow-client-panel" role="alert"><p>{error}</p><button onClick={()=>R(v=>v+1)}>Retry</button></section>}

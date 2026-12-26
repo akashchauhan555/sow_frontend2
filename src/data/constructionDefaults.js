@@ -39,87 +39,7 @@ export const constructionLanding = {
       "name": "Delhi NCR",
       "packages": [
         {
-          "name": "Essential",
-          "price": "",
-          "taxNote": "",
-          "status": "active",
-          "specifications": [
-            {
-              "title": "Structure",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Kitchen",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Bathroom",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Doors & Windows",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Painting",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Flooring",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Electrical",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Miscellaneous",
-              "description": "Discuss specification with our advisor."
-            }
-          ]
-        },
-        {
           "name": "Standard",
-          "price": "",
-          "taxNote": "",
-          "status": "active",
-          "specifications": [
-            {
-              "title": "Structure",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Kitchen",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Bathroom",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Doors & Windows",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Painting",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Flooring",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Electrical",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Miscellaneous",
-              "description": "Discuss specification with our advisor."
-            }
-          ]
-        },
-        {
-          "name": "Classic",
           "price": "",
           "taxNote": "",
           "status": "active",
@@ -284,87 +204,7 @@ export const constructionLanding = {
       "name": "Lucknow",
       "packages": [
         {
-          "name": "Essential",
-          "price": "",
-          "taxNote": "",
-          "status": "active",
-          "specifications": [
-            {
-              "title": "Structure",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Kitchen",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Bathroom",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Doors & Windows",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Painting",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Flooring",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Electrical",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Miscellaneous",
-              "description": "Discuss specification with our advisor."
-            }
-          ]
-        },
-        {
           "name": "Standard",
-          "price": "",
-          "taxNote": "",
-          "status": "active",
-          "specifications": [
-            {
-              "title": "Structure",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Kitchen",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Bathroom",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Doors & Windows",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Painting",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Flooring",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Electrical",
-              "description": "Discuss specification with our advisor."
-            },
-            {
-              "title": "Miscellaneous",
-              "description": "Discuss specification with our advisor."
-            }
-          ]
-        },
-        {
-          "name": "Classic",
           "price": "",
           "taxNote": "",
           "status": "active",
@@ -529,7 +369,7 @@ export const constructionLanding = {
       "name": "Bhopal",
       "packages": [
         {
-          "name": "Essential",
+          "name": "Standard",
           "price": "",
           "taxNote": "",
           "status": "active",
@@ -568,6 +408,131 @@ export const constructionLanding = {
             }
           ]
         },
+        {
+          "name": "Premium",
+          "price": "",
+          "taxNote": "",
+          "status": "active",
+          "specifications": [
+            {
+              "title": "Structure",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Kitchen",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Bathroom",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Doors & Windows",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Painting",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Flooring",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Electrical",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Miscellaneous",
+              "description": "Discuss specification with our advisor."
+            }
+          ]
+        },
+        {
+          "name": "Royale",
+          "price": "",
+          "taxNote": "",
+          "status": "active",
+          "specifications": [
+            {
+              "title": "Structure",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Kitchen",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Bathroom",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Doors & Windows",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Painting",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Flooring",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Electrical",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Miscellaneous",
+              "description": "Discuss specification with our advisor."
+            }
+          ]
+        },
+        {
+          "name": "Bespoke",
+          "price": "",
+          "taxNote": "",
+          "status": "active",
+          "specifications": [
+            {
+              "title": "Structure",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Kitchen",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Bathroom",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Doors & Windows",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Painting",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Flooring",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Electrical",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Miscellaneous",
+              "description": "Discuss specification with our advisor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Meerut",
+      "packages": [
         {
           "name": "Standard",
           "price": "",
@@ -609,7 +574,297 @@ export const constructionLanding = {
           ]
         },
         {
-          "name": "Classic",
+          "name": "Premium",
+          "price": "",
+          "taxNote": "",
+          "status": "active",
+          "specifications": [
+            {
+              "title": "Structure",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Kitchen",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Bathroom",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Doors & Windows",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Painting",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Flooring",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Electrical",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Miscellaneous",
+              "description": "Discuss specification with our advisor."
+            }
+          ]
+        },
+        {
+          "name": "Royale",
+          "price": "",
+          "taxNote": "",
+          "status": "active",
+          "specifications": [
+            {
+              "title": "Structure",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Kitchen",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Bathroom",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Doors & Windows",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Painting",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Flooring",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Electrical",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Miscellaneous",
+              "description": "Discuss specification with our advisor."
+            }
+          ]
+        },
+        {
+          "name": "Bespoke",
+          "price": "",
+          "taxNote": "",
+          "status": "active",
+          "specifications": [
+            {
+              "title": "Structure",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Kitchen",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Bathroom",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Doors & Windows",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Painting",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Flooring",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Electrical",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Miscellaneous",
+              "description": "Discuss specification with our advisor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gorakhpur",
+      "packages": [
+        {
+          "name": "Standard",
+          "price": "",
+          "taxNote": "",
+          "status": "active",
+          "specifications": [
+            {
+              "title": "Structure",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Kitchen",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Bathroom",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Doors & Windows",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Painting",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Flooring",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Electrical",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Miscellaneous",
+              "description": "Discuss specification with our advisor."
+            }
+          ]
+        },
+        {
+          "name": "Premium",
+          "price": "",
+          "taxNote": "",
+          "status": "active",
+          "specifications": [
+            {
+              "title": "Structure",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Kitchen",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Bathroom",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Doors & Windows",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Painting",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Flooring",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Electrical",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Miscellaneous",
+              "description": "Discuss specification with our advisor."
+            }
+          ]
+        },
+        {
+          "name": "Royale",
+          "price": "",
+          "taxNote": "",
+          "status": "active",
+          "specifications": [
+            {
+              "title": "Structure",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Kitchen",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Bathroom",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Doors & Windows",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Painting",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Flooring",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Electrical",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Miscellaneous",
+              "description": "Discuss specification with our advisor."
+            }
+          ]
+        },
+        {
+          "name": "Bespoke",
+          "price": "",
+          "taxNote": "",
+          "status": "active",
+          "specifications": [
+            {
+              "title": "Structure",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Kitchen",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Bathroom",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Doors & Windows",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Painting",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Flooring",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Electrical",
+              "description": "Discuss specification with our advisor."
+            },
+            {
+              "title": "Miscellaneous",
+              "description": "Discuss specification with our advisor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Kushinagar",
+      "packages": [
+        {
+          "name": "Standard",
           "price": "",
           "taxNote": "",
           "status": "active",
