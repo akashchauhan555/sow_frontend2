@@ -1,0 +1,152 @@
+/* Full supplied lockup: maintain its original proportions, crop only the
+   vertical white margins, and give the black wordmark a white background. */
+img.sow-brand-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+  object-position: 50% 46%;
+  background: #fff;
+  border-radius: 4px;
+}
+
+.logo.sow-brand-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(148px, 13.5vw, 190px);
+  max-width: 100%;
+  min-width: 0;
+  flex: 0 1 auto;
+  padding: 3px 5px;
+  border-radius: 6px;
+  background: #fff;
+  line-height: 1;
+  white-space: normal;
+  text-decoration: none;
+}
+
+/* More specific than the existing .logo img / mobile rules in global.css. */
+.logo.sow-brand-link img.sow-brand-image,
+.homebar .logo.sow-brand-link img.sow-brand-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+  object-position: 50% 46%;
+  flex: 0 1 auto;
+}
+
+/* Keep the homepage branding at a compact navigation scale. The original
+   black wordmark needs the small white surface over the dark hero artwork. */
+.home .homebar {
+  padding: 14px clamp(16px, 2vw, 30px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-direction: row;
+  flex-wrap: nowrap;
+}
+
+.home .homebar .logo.sow-brand-link {
+  width: clamp(150px, 12.5vw, 188px);
+  padding: 3px 5px;
+  flex: 0 1 auto;
+  background: #fff;
+  border-radius: 6px;
+}
+
+.home .homebar .socials {
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.studio-footer .logo.sow-brand-link.footer-brand {
+  width: min(100%, 218px);
+  margin-bottom: 14px;
+  padding: 4px 6px;
+  align-self: flex-start;
+}
+
+.adm-sidebar .adm-brand.sow-admin-brand {
+  display: flex;
+  width: 100%;
+  max-width: 220px;
+  padding: 4px 6px;
+  background: #fff;
+  border-radius: 4px;
+}
+.adm-sidebar .sow-admin-brand img.sow-brand-image {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+}
+.adm-login .adm-card img.sow-brand-image {
+  width: min(100%, 235px);
+  height: auto;
+  aspect-ratio: 3 / 1;
+}
+.sow-client-header .sow-client-brand {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.sow-client-header .sow-client-brand img.sow-brand-image {
+  width: clamp(140px, 32vw, 210px);
+  height: auto;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+  object-position: 50% 46%;
+}
+.sow-client-header .sow-client-brand small {
+  line-height: 1.3;
+}
+.sow-client-header > button {
+  flex-shrink: 0;
+}
+
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+  .logo.sow-brand-link {
+    width: clamp(144px, 38vw, 180px);
+  }
+  .home .homebar {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+  .home .homebar .logo.sow-brand-link {
+    width: clamp(144px, 41vw, 180px);
+  }
+  .home .homebar .socials {
+    gap: 3px;
+  }
+  .home .homebar .socials a {
+    width: 30px;
+    height: 34px;
+  }
+  .studio-footer .logo.sow-brand-link.footer-brand {
+    width: min(100%, 202px);
+  }
+}
+
+/* On 320px phones the logo and all four social links still fit in one row.
+   Shrink the logo before the social controls if the viewport is even narrower. */
+@media (max-width: 375px) {
+  .home .homebar .logo.sow-brand-link {
+    width: clamp(138px, 44vw, 158px);
+  }
+  .home .homebar .socials {
+    gap: 2px;
+  }
+  .home .homebar .socials a {
+    width: 27px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 360px) {
+  .sow-client-header .sow-client-brand img.sow-brand-image { width: 132px; }
+}
